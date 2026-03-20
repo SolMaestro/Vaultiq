@@ -1,0 +1,2719 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ============================================
+   NFT MARKETPLACE - PROFESSIONAL STYLING
+   OpenSea-Inspired Design
+   ============================================ */
+
+/* === CSS VARIABLES === */
+:root {
+    /* OpenSea-inspired Colors */
+    --primary-blue: #2081e2;
+    --primary-dark: #1868b7;
+    --purple: #7b3fe4;
+    --bg-primary: #04111d;
+    --bg-secondary: #0a1929;
+    --bg-card: #151c2c;
+    --bg-hover: #1a2332;
+    
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #8a939b;
+    --text-muted: #707a83;
+    
+    /* Accent Colors */
+    --success: #00c087;
+    --warning: #f5a623;
+    --error: #eb5757;
+    
+    /* Borders & Shadows */
+    --border-color: rgba(255, 255, 255, 0.1);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 20px rgba(32, 129, 226, 0.3);
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === RESET & BASE === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* === CONTAINER === */
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-xl);
+}
+
+/* === PRICE TICKER === */
+.price-ticker {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+    height: 40px;
+    position: relative;
+}
+
+.ticker-wrapper {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ticker-content {
+    display: inline-flex;
+    animation: scroll 30s linear infinite;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-sm) 0;
+}
+
+.ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.9rem;
+}
+
+.ticker-item .collection-name {
+    color: var(--text-secondary);
+}
+
+.ticker-item .price {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.ticker-item.positive .change {
+    color: var(--success);
+}
+
+.ticker-item.negative .change {
+    color: var(--error);
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* === NAVIGATION === */
+.navbar {
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(20px);
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md) 0;
+    gap: var(--spacing-xl);
+}
+
+/* === VAULTIQ LOGO === */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 12px rgba(32, 129, 226, 0.55));
+    transition: filter var(--transition-base), transform var(--transition-base);
+}
+
+.logo:hover .logo-icon {
+    filter: drop-shadow(0 0 20px rgba(123, 63, 228, 0.8));
+    transform: scale(1.06) rotate(-3deg);
+}
+
+.logo-wordmark {
+    display: flex;
+    align-items: baseline;
+    line-height: 1;
+}
+
+.logo-vault {
+    font-family: 'Syne', 'Arial Black', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+}
+
+.logo-iq {
+    font-family: 'Syne', 'Arial Black', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #2081e2 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* Subtle glow on the IQ text */
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.4));
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.nav-link {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    color: var(--text-secondary);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-primary);
+    background: var(--bg-card);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.search-btn,
+.wallet-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: all var(--transition-base);
+}
+
+.search-btn {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.search-btn:hover {
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.wallet-btn {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.wallet-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: transparent;
+    padding: var(--spacing-sm);
+}
+
+.mobile-menu-btn span {
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    transition: all var(--transition-fast);
+}
+
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+.mobile-link {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+}
+
+.mobile-link:hover {
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+/* === SEARCH OVERLAY === */
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(4, 17, 29, 0.92);
+    backdrop-filter: blur(14px);
+    z-index: 2000;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 12vh;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.search-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.search-container {
+    width: 90%;
+    max-width: 640px;
+}
+
+.search-input-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input-row:focus-within {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(32,129,226,0.18);
+}
+
+.search-icon-inner {
+    position: absolute;
+    left: 16px;
+    color: var(--text-muted);
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.search-input {
+    width: 100%;
+    padding: 18px 52px 18px 48px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-close {
+    position: absolute;
+    right: 14px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.6rem;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+    flex-shrink: 0;
+}
+
+.search-close:hover {
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.08);
+}
+
+/* Live results panel */
+.search-results {
+    margin-top: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    max-height: 420px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.search-results:empty {
+    display: none;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    opacity: 0;
+    transform: translateY(6px);
+    animation: resultSlideIn 0.18s ease forwards;
+    transition: background 0.12s;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background: var(--bg-hover);
+}
+
+@keyframes resultSlideIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stagger each result */
+.search-result-item:nth-child(1)  { animation-delay: 0.00s; }
+.search-result-item:nth-child(2)  { animation-delay: 0.04s; }
+.search-result-item:nth-child(3)  { animation-delay: 0.07s; }
+.search-result-item:nth-child(4)  { animation-delay: 0.10s; }
+.search-result-item:nth-child(5)  { animation-delay: 0.12s; }
+.search-result-item:nth-child(6)  { animation-delay: 0.14s; }
+.search-result-item:nth-child(7)  { animation-delay: 0.16s; }
+.search-result-item:nth-child(8)  { animation-delay: 0.17s; }
+
+.search-result-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--bg-secondary);
+}
+
+.search-result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-result-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-primary);
+}
+
+.search-result-collection {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-price {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    flex-shrink: 0;
+}
+
+.search-result-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.search-result-dot.ethereum { background: #627EEA; }
+.search-result-dot.solana   { background: #14F195; }
+
+.search-no-results {
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.search-hint {
+    padding: 14px 16px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+/* === HERO SECTION === */
+.hero {
+    padding: var(--spacing-2xl) 0;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(32, 129, 226, 0.1) 0%, transparent 50%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.8s ease;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: var(--spacing-md);
+    background: linear-gradient(135deg, var(--text-primary), var(--primary-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xl);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all var(--transition-base);
+}
+
+.btn-primary {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-2xl);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-blue), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: var(--spacing-xs);
+}
+
+/* === SECTIONS === */
+.trending-section,
+.notable-section,
+.filters-section,
+.nft-gallery,
+.auctions-section {
+    padding: var(--spacing-2xl) 0;
+}
+
+/* === AUCTION CARDS (carousel) === */
+#auctionsCarousel {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+}
+
+#auctionsCarousel::-webkit-scrollbar { display: none; }
+
+/* Override .nft-card inside auctions so they're fixed-width carousel tiles */
+#auctionsCarousel .nft-card {
+    flex: 0 0 190px;          /* fixed width — never stretches */
+    min-width: 190px;
+    max-width: 190px;
+    scroll-snap-align: start;
+    border-radius: 12px;
+}
+
+#auctionsCarousel .nft-image {
+    padding-top: 90%;
+}
+
+#auctionsCarousel .nft-info {
+    padding: 8px 10px 10px;
+}
+
+#auctionsCarousel .nft-name {
+    font-size: 0.8rem;
+}
+
+#auctionsCarousel .nft-price {
+    font-size: 0.84rem;
+}
+
+#auctionsCarousel .nft-action {
+    padding: 6px 0;
+    font-size: 0.78rem;
+    border-radius: 6px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.section-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+}
+
+.view-all {
+    color: var(--primary-blue);
+    font-weight: 600;
+    transition: color var(--transition-fast);
+}
+
+.view-all:hover {
+    color: var(--primary-dark);
+}
+
+/* === CAROUSEL === */
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    margin: 0 calc(-1 * var(--spacing-xl));
+    padding: 0 var(--spacing-xl);
+}
+
+/* Notable carousel needs a fixed height so the absolute-positioned strip is visible */
+
+.carousel-track {
+    display: flex;
+    gap: var(--spacing-lg);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: var(--spacing-sm);
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* JS-driven infinite scroll — no CSS animation needed */
+.carousel-track.auto-scroll {
+    overflow: hidden;
+    cursor: grab;
+}
+
+.carousel-track.auto-scroll:active {
+    cursor: grabbing;
+}
+
+.carousel-controls {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.carousel-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.carousel-btn:hover {
+    background: var(--primary-blue);
+    transform: scale(1.1);
+}
+
+/* === COLLECTION CARD === */
+.collection-card {
+    min-width: 250px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.collection-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.collection-banner {
+    height: 100px;
+    background: linear-gradient(135deg, var(--primary-blue), var(--purple));
+    position: relative;
+}
+
+.collection-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-md);
+    border: 4px solid var(--bg-card);
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.collection-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.collection-info {
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+    text-align: center;
+}
+
+.collection-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.collection-floor {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.collection-floor .price {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* === FILTERS === */
+.filters-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.category-filters {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: var(--primary-blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.sort-select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.sort-select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+}
+
+/* === NFT CARD === */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+}
+
+.nft-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    animation: fadeIn 0.5s ease;
+    border: 1px solid var(--border-color);
+}
+
+.nft-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    border-color: rgba(32,129,226,0.4);
+}
+
+.nft-image {
+    position: relative;
+    padding-top: 100%;
+    overflow: hidden;
+    background: var(--bg-secondary);
+}
+
+.nft-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.nft-card:hover .nft-image img {
+    transform: scale(1.08);
+}
+
+.nft-favorite {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.85rem;
+    transition: all var(--transition-fast);
+    z-index: 10;
+}
+
+.nft-favorite:hover {
+    background: var(--error);
+    transform: scale(1.1);
+}
+
+.blockchain-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    z-index: 10;
+    border: 1.5px solid rgba(255,255,255,0.4);
+}
+
+.blockchain-badge.ethereum {
+    background: #627EEA;
+    box-shadow: 0 0 6px rgba(98,126,234,0.8);
+}
+
+.blockchain-badge.solana {
+    background: #14F195;
+    box-shadow: 0 0 6px rgba(20,241,149,0.8);
+}
+
+.nft-info {
+    padding: 10px 12px 12px;
+}
+
+.nft-collection {
+    color: var(--primary-blue);
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nft-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-primary);
+}
+
+.nft-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.nft-price-label {
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    margin-bottom: 1px;
+}
+
+.nft-price {
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.nft-usd {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 400;
+}
+
+.nft-action {
+    width: 100%;
+    padding: 7px 0;
+    background: var(--primary-blue);
+    color: white;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    transition: all var(--transition-fast);
+    letter-spacing: 0.3px;
+}
+
+.nft-action:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.nft-timer {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--warning);
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* === PRICE SYMBOLS === */
+.sol-icon {
+    width: 13px;
+    height: 13px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 2px;
+    flex-shrink: 0;
+}
+
+.eth-symbol {
+    font-style: normal;
+    font-weight: 700;
+    color: #627EEA;   /* official Ethereum blue */
+    margin-right: 1px;
+    font-size: 0.9em;
+}
+
+/* Larger symbol in price rows */
+.nft-price .sol-icon {
+    width: 12px;
+    height: 12px;
+}
+
+/* Timer — clean without emoji */
+.nft-timer {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--warning);
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    padding: 2px 6px;
+    background: rgba(245,166,35,0.1);
+    border-radius: 4px;
+    width: fit-content;
+}
+.load-more-container {
+    text-align: center;
+    margin-top: var(--spacing-2xl);
+}
+
+.btn-load-more {
+    padding: var(--spacing-md) var(--spacing-2xl);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all var(--transition-base);
+}
+
+.btn-load-more:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    transform: translateY(-2px);
+}
+
+/* === FOOTER === */
+.footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: var(--spacing-2xl) 0 var(--spacing-xl);
+    margin-top: var(--spacing-2xl);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.footer-section h4 {
+    margin-bottom: var(--spacing-md);
+    font-size: 1.1rem;
+}
+
+.footer-section a {
+    display: block;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+    transition: color var(--transition-fast);
+}
+
+.footer-section a:hover {
+    color: var(--primary-blue);
+}
+
+.footer-description {
+    color: var(--text-secondary);
+    margin: var(--spacing-md) 0;
+    line-height: 1.6;
+}
+
+.social-links {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.social-link {
+    display: inline-block;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--spacing-lg);
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.footer-bottom p:first-child {
+    margin-bottom: var(--spacing-xs);
+}
+
+/* === MODAL === */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(4, 17, 29, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    position: relative;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp var(--transition-base);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    z-index: 10;
+}
+
+.modal-close:hover {
+    background: var(--error);
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: var(--spacing-xl);
+}
+
+/* === TOAST === */
+.toast {
+    position: fixed;
+    bottom: var(--spacing-xl);
+    right: var(--spacing-xl);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border-left: 4px solid var(--primary-blue);
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all var(--transition-base);
+    z-index: 4000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 var(--spacing-lg);
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    .wallet-btn span {
+        display: none;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+    
+    .filters-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .category-filters {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .category-btn {
+        flex-shrink: 0;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .toast {
+        bottom: var(--spacing-md);
+        right: var(--spacing-md);
+        left: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+}
+
+/* === UTILITY CLASSES === */
+.hidden {
+    display: none !important;
+}
+
+.blur {
+    filter: blur(5px);
+}
+
+/* === WALLET CONNECTION STYLES === */
+.wallet-tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    background: var(--bg-tertiary);
+    padding: 4px;
+    border-radius: var(--radius-md);
+}
+
+.wallet-tab {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-weight: 600;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.wallet-tab.active {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.wallet-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.wallet-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    width: 100%;
+    text-align: left;
+}
+
+.wallet-option:hover {
+    border-color: var(--primary-blue);
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+}
+
+.wallet-icon {
+    font-size: 2rem;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.wallet-info {
+    flex: 1;
+}
+
+.wallet-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 2px;
+    color: var(--text-primary);
+}
+
+.wallet-description {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.wallet-arrow {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    transition: transform var(--transition-fast);
+}
+
+.wallet-option:hover .wallet-arrow {
+    transform: translateX(4px);
+    color: var(--primary-blue);
+}
+
+/* === WALLET CONNECTED BAR === */
+#walletConnectedBar {
+    display: none;        /* JS shows/hides this */
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px 7px 14px;
+    background: rgba(0, 192, 135, 0.08);
+    border: 1.5px solid var(--success);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 14px rgba(0,192,135,0.15);
+}
+
+.connected-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1;   transform: scale(1);   box-shadow: 0 0 0 0 rgba(0,192,135,0.4); }
+    50%       { opacity: 0.7; transform: scale(1.2); box-shadow: 0 0 0 4px rgba(0,192,135,0);  }
+}
+
+.connected-wallet-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.connected-address {
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    color: var(--success);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.disconnect-btn {
+    padding: 4px 11px;
+    background: transparent;
+    border: 1.5px solid rgba(235,87,87,0.5);
+    border-radius: 6px;
+    color: var(--error);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.disconnect-btn:hover {
+    background: var(--error);
+    border-color: var(--error);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   REDESIGNED CAROUSELS - Clean, Simple, Working
+   ════════════════════════════════════════════════════════════════ */
+
+/* Trending Carousel */
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+    scrollbar-width: none; /* Firefox */
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.trending-card {
+    flex: 0 0 240px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.trending-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-blue);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.trending-banner {
+    height: 80px;
+    width: 100%;
+}
+
+.trending-avatar {
+    width: 80px;
+    height: 80px;
+    margin: -40px auto 0;
+    border-radius: 50%;
+    border: 4px solid var(--card-bg);
+    overflow: hidden;
+    background: var(--card-bg);
+}
+
+.trending-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.trending-info {
+    padding: 16px;
+    text-align: center;
+}
+
+.trending-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.trending-floor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.floor-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.floor-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.trending-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 0.8rem;
+}
+
+.trending-change {
+    font-weight: 600;
+}
+
+.trending-change.positive {
+    color: #10b981;
+}
+
+.trending-change.negative {
+    color: #ef4444;
+}
+
+.trending-chain {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+/* Notable Carousel */
+.notable-card {
+    flex: 0 0 200px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.notable-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-green);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.notable-banner {
+    height: 70px;
+    width: 100%;
+}
+
+.notable-avatar {
+    width: 70px;
+    height: 70px;
+    margin: -35px auto 0;
+    border-radius: 50%;
+    border: 4px solid var(--card-bg);
+    overflow: hidden;
+    background: var(--card-bg);
+}
+
+.notable-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.notable-info {
+    padding: 14px;
+    text-align: center;
+    background: var(--card-bg);
+}
+
+.notable-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.notable-floor {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.notable-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.78rem;
+}
+
+.notable-change {
+    font-weight: 600;
+}
+
+.notable-change.positive {
+    color: #10b981;
+}
+
+.notable-change.negative {
+    color: #ef4444;
+}
+
+.notable-chain {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* Carousel Controls */
+.carousel-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.carousel-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.carousel-btn:hover {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+}
+
+.carousel-btn:active {
+    transform: scale(0.95);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   SMOOTH TRAIN-LIKE INFINITE SCROLL ANIMATION
+   ════════════════════════════════════════════════════════════════ */
+
+
+#notableCarousel:hover {
+    animation-play-state: paused;
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   SMALLER NFT GRID CARDS (6 per row)
+   ════════════════════════════════════════════════════════════════ */
+
+.nft-grid {
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 16px !important;
+}
+
+.nft-card {
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+.nft-image {
+    height: 180px !important; /* Reduced from larger size */
+}
+
+.nft-info {
+    padding: 10px 12px !important;
+}
+
+.nft-collection {
+    font-size: 0.7rem !important;
+}
+
+.nft-name {
+    font-size: 0.85rem !important;
+    margin: 4px 0 !important;
+}
+
+.nft-price {
+    font-size: 0.88rem !important;
+}
+
+.nft-action {
+    padding: 8px 16px !important;
+    font-size: 0.8rem !important;
+    margin-top: 8px !important;
+}
+
+/* Auction Carousel - match size */
+#auctionsCarousel {
+    gap: 16px !important;
+}
+
+#auctionsCarousel .nft-card {
+    flex: 0 0 calc(16.666% - 14px) !important; /* 6 per row equivalent */
+    min-width: 160px !important;
+    max-width: 200px !important;
+}
+
+/* Responsive - 4 per row on tablets */
+@media (max-width: 1200px) {
+    .nft-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+/* Responsive - 3 per row on smaller tablets */
+@media (max-width: 900px) {
+    .nft-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+/* Responsive - 2 per row on mobile */
+@media (max-width: 600px) {
+    .nft-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   FUTURISTIC VAULTIQ LOGO TEXT
+   ════════════════════════════════════════════════════════════════ */
+
+.logo-wordmark {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    position: relative;
+}
+
+.logo-vault {
+    background: linear-gradient(135deg, #2081E2 0%, #627EEA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(32, 129, 226, 0.3);
+    position: relative;
+}
+
+.logo-iq {
+    background: linear-gradient(135deg, #14F195 0%, #00D4AA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(20, 241, 149, 0.3);
+    position: relative;
+}
+
+/* Futuristic glow effect */
+.logo-wordmark::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(32, 129, 226, 0.1) 0%, transparent 70%);
+    border-radius: 8px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.logo:hover .logo-wordmark::before {
+    opacity: 1;
+}
+
+/* Futuristic letter spacing animation */
+.logo-wordmark {
+    transition: letter-spacing 0.3s ease;
+}
+
+.logo:hover .logo-wordmark {
+    letter-spacing: 0.1em;
+}
+/* FAST INFINITE CAROUSEL - NO GAPS */
+#notableCarousel {
+    animation: smooth-scroll-left 25s linear infinite;
+    animation-play-state: running;
+    will-change: transform;
+}
+
+#notableCarousel:hover {
+    animation-play-state: paused;
+}
+
+@keyframes smooth-scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-25%);
+    }
+}
+/* ════════════════════════════════════════════════════════════════
+   NFT GRID - FORCE 6 PER ROW WITH SMALLER CARDS
+   ════════════════════════════════════════════════════════════════ */
+
+.nft-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.nft-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    width: 100%;
+}
+
+.nft-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    border-color: rgba(32,129,226,0.4);
+}
+
+.nft-image {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* Square aspect ratio */
+    overflow: hidden;
+    background: var(--bg-secondary);
+}
+
+.nft-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nft-info {
+    padding: 12px;
+}
+
+.nft-collection {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.nft-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 6px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nft-price-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.nft-price {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.nft-usd {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+.nft-action {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: var(--primary-blue);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nft-action:hover {
+    background: var(--primary-blue-hover);
+    transform: scale(1.02);
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .nft-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+@media (max-width: 1100px) {
+    .nft-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .nft-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .nft-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   FAST INFINITE CAROUSEL - NO GAPS, CONTINUOUS BOXES
+   ════════════════════════════════════════════════════════════════ */
+
+#notableCarousel {
+    display: flex;
+    animation: fast-scroll-left 20s linear infinite;
+    will-change: transform;
+}
+
+#notableCarousel:hover {
+    animation-play-state: paused;
+}
+
+@keyframes fast-scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-25%);
+    }
+}
+
+/* Override any conflicting carousel styles */
+.carousel-track.auto-scroll {
+    overflow: visible !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   ULTRA-FAST INFINITE CAROUSEL - 6X DUPLICATION
+   ════════════════════════════════════════════════════════════════ */
+
+#notableCarousel {
+    display: flex !important;
+    animation: ultra-fast-scroll 15s linear infinite !important;
+    will-change: transform;
+}
+
+#notableCarousel:hover {
+    animation-play-state: paused !important;
+}
+
+@keyframes ultra-fast-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-16.666%); /* 1/6 of content (6x duplication) */
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   NFT GRID WITH PROPER SPACING - 6 PER ROW
+   ════════════════════════════════════════════════════════════════ */
+
+.nft-grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 20px !important;
+    margin: 32px 0 !important;
+    padding: 0 !important;
+}
+
+.nft-card {
+    width: 100% !important;
+    background: var(--bg-card) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    transition: all var(--transition-base) !important;
+    cursor: pointer !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.nft-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4) !important;
+    border-color: rgba(32,129,226,0.4) !important;
+}
+
+.nft-image {
+    position: relative !important;
+    width: 100% !important;
+    padding-top: 100% !important;
+    overflow: hidden !important;
+    background: var(--bg-secondary) !important;
+}
+
+.nft-image img {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+.nft-info {
+    padding: 14px !important;
+}
+
+.nft-collection {
+    font-size: 0.72rem !important;
+    color: var(--text-muted) !important;
+    margin-bottom: 4px !important;
+}
+
+.nft-name {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin: 6px 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.nft-price-label {
+    font-size: 0.7rem !important;
+    color: var(--text-muted) !important;
+    margin-bottom: 2px !important;
+}
+
+.nft-price {
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+}
+
+.nft-usd {
+    font-size: 0.75rem !important;
+    color: var(--text-muted) !important;
+    margin-left: 4px !important;
+}
+
+.nft-action {
+    width: 100% !important;
+    padding: 10px !important;
+    margin-top: 10px !important;
+    background: var(--primary-blue) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    color: white !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    cursor: pointer !important;
+    transition: all 0.2s !important;
+}
+
+.nft-action:hover {
+    background: var(--primary-blue-hover) !important;
+    transform: scale(1.02) !important;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1400px) {
+    .nft-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+    }
+}
+
+@media (max-width: 1100px) {
+    .nft-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+@media (max-width: 800px) {
+    .nft-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 16px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .nft-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   ULTRA-FAST CAROUSEL - 10 SECONDS
+   ════════════════════════════════════════════════════════════════ */
+
+#notableCarousel {
+    display: flex !important;
+    animation: blazing-fast-scroll 10s linear infinite !important;
+    will-change: transform !important;
+}
+
+#notableCarousel:hover {
+    animation-play-state: paused !important;
+}
+
+@keyframes blazing-fast-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-16.666%);
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BLAZING FAST CAROUSEL - 15X FASTER (0.67 seconds!)
+   ════════════════════════════════════════════════════════════════ */
+
+#notableCarousel {
+    display: flex !important;
+    animation: blazing-carousel 0.67s linear infinite !important;
+    will-change: transform !important;
+}
+
+#notableCarousel:hover {
+    animation-play-state: paused !important;
+}
+
+@keyframes blazing-carousel {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-16.666%);
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   9X SPEED CAROUSEL WITH MORE NFTS - SMOOTH ENDLESS SCROLL
+   ════════════════════════════════════════════════════════════════ */
+
+#notableCarousel {
+    display: flex !important;
+    animation: smooth-carousel-9x 1.11s linear infinite !important;
+    will-change: transform !important;
+}
+
+#notableCarousel:hover {
+    animation-play-state: paused !important;
+}
+
+@keyframes smooth-carousel-9x {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-16.666%);
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CAROUSEL WITH 12X DUPLICATION - MORE NFTS VISIBLE
+   ════════════════════════════════════════════════════════════════ */
+
+#notableCarousel {
+    display: flex !important;
+    animation: carousel-12x-smooth 1.11s linear infinite !important;
+    will-change: transform !important;
+}
+
+#notableCarousel:hover {
+    animation-play-state: paused !important;
+}
+
+@keyframes carousel-12x-smooth {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-8.333%); /* 1/12 of content (12x duplication) */
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   INFINITE CAROUSEL WITH 600+ BOXES (100 NFTs x 6)
+   ════════════════════════════════════════════════════════════════ */
+
+#notableCarousel {
+    display: flex !important;
+    animation: infinite-carousel-600 1.11s linear infinite !important;
+    will-change: transform !important;
+}
+
+#notableCarousel:hover {
+    animation-play-state: paused !important;
+}
+
+@keyframes infinite-carousel-600 {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-16.666%); /* 1/6 of content */
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   FUTURISTIC LOGO - FORCE GRADIENT WITH !IMPORTANT
+   ════════════════════════════════════════════════════════════════ */
+
+.logo-vault {
+    background: linear-gradient(135deg, #2081E2 0%, #627EEA 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-weight: 800 !important;
+    position: relative !important;
+}
+
+.logo-iq {
+    background: linear-gradient(135deg, #14F195 0%, #00D4AA 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-weight: 800 !important;
+    position: relative !important;
+}
+
+.logo-wordmark {
+    font-family: 'Syne', sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 1.4rem !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   NOTABLE CAROUSEL FIX - FORCE INFINITE SCROLL
+   ════════════════════════════════════════════════════════════════ */
+
+#notableCarousel {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+    animation: truly-infinite-scroll 15s linear infinite !important;
+    will-change: transform !important;
+    gap: 16px !important;
+}
+
+#notableCarousel:hover {
+    animation-play-state: paused !important;
+}
+
+@keyframes truly-infinite-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%); /* Scroll through half (because we duplicate 2x for smooth loop) */
+    }
+}
+
+/* Ensure notable cards don't shrink */
+#notableCarousel .notable-card {
+    flex-shrink: 0 !important;
+    width: 180px !important;
+}
+
+/* ================================================================
+   COMPREHENSIVE MOBILE RESPONSIVENESS — VAULTIQ
+   Covers all breakpoints: 768px, 480px, 375px
+   ================================================================ */
+
+/* === NAV: Show hamburger, hide desktop links on mobile === */
+@media (max-width: 768px) {
+    /* Container padding */
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Nav */
+    .nav-content {
+        padding: 0.75rem 0;
+        gap: 0.5rem;
+    }
+
+    .nav-links {
+        display: none !important;
+    }
+
+    .mobile-menu-btn {
+        display: flex !important;
+    }
+
+    /* Shrink logo wordmark slightly */
+    .logo-wordmark {
+        font-size: 1.15rem !important;
+    }
+
+    .logo-icon {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    /* Hide "Connect Wallet" text label, keep icon only */
+    .wallet-btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0;        /* hides text */
+        gap: 0;
+        min-width: 40px;
+        justify-content: center;
+    }
+    .wallet-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Shrink connected bar for mobile */
+    #walletConnectedBar {
+        padding: 5px 8px;
+        gap: 6px;
+    }
+    .connected-address {
+        display: none;
+    }
+    .connected-wallet-name {
+        font-size: 0.78rem;
+    }
+    .disconnect-btn {
+        font-size: 0.7rem;
+        padding: 3px 7px;
+    }
+
+    /* Price ticker: smaller font */
+    .price-ticker {
+        height: 34px;
+    }
+    .ticker-item {
+        font-size: 0.78rem;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 2rem 0;
+    }
+    .hero-title {
+        font-size: 1.75rem !important;
+    }
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+    .hero-stats {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+    .stat-value {
+        font-size: 1.6rem;
+    }
+
+    /* Sections */
+    .trending-section,
+    .notable-section,
+    .filters-section,
+    .nft-gallery,
+    .auctions-section {
+        padding: 1.5rem 0;
+    }
+
+    .section-header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    .section-title {
+        font-size: 1.2rem !important;
+    }
+
+    /* NFT grid: 2 columns */
+    .nft-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    /* Category filter row: scrollable */
+    .filters-content {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .category-filters {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+    }
+    .category-btn {
+        flex-shrink: 0;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.85rem;
+    }
+
+    /* Carousels: slightly smaller cards */
+    .trending-card {
+        flex: 0 0 200px !important;
+    }
+    .notable-card {
+        flex: 0 0 160px !important;
+        width: 160px !important;
+    }
+    #notableCarousel .notable-card {
+        width: 160px !important;
+    }
+
+    /* Auctions carousel cards */
+    #auctionsCarousel .nft-card {
+        flex: 0 0 150px !important;
+        min-width: 150px !important;
+        max-width: 150px !important;
+    }
+
+    /* Footer */
+    .footer-content {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1.5rem;
+    }
+    .footer-description {
+        font-size: 0.85rem;
+    }
+
+    /* Toast: full-width at bottom */
+    .toast {
+        bottom: 1rem;
+        right: 1rem;
+        left: 1rem;
+        font-size: 0.9rem;
+    }
+
+    /* Modal: full screen on mobile */
+    .modal {
+        padding: 0.5rem;
+        align-items: flex-end;
+    }
+    .modal-content {
+        max-width: 100% !important;
+        max-height: 92vh;
+        border-radius: 1.25rem 1.25rem 0 0;
+    }
+    .modal-body {
+        padding: 1.25rem;
+    }
+
+    /* Wallet modal options */
+    .wallet-option {
+        padding: 0.75rem;
+    }
+    .wallet-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+    .wallet-name {
+        font-size: 0.95rem;
+    }
+    .wallet-description {
+        font-size: 0.78rem;
+    }
+
+    /* Search overlay */
+    .search-overlay {
+        padding-top: 6vh;
+    }
+    .search-container {
+        width: 95%;
+    }
+    .search-input {
+        font-size: 1rem;
+        padding: 14px 44px 14px 44px;
+    }
+}
+
+/* === Small phones (≤ 480px) === */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 0.875rem;
+    }
+
+    /* Logo: even more compact */
+    .logo-icon {
+        width: 30px !important;
+        height: 30px !important;
+    }
+    .logo-wordmark {
+        font-size: 1rem !important;
+    }
+
+    /* Hero */
+    .hero-title {
+        font-size: 1.45rem !important;
+    }
+    .hero-stats {
+        gap: 0.5rem;
+    }
+    .stat-value {
+        font-size: 1.35rem;
+    }
+    .stat-label {
+        font-size: 0.75rem;
+    }
+
+    /* NFT grid: 2 columns tight */
+    .nft-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    /* NFT card info: tighter */
+    .nft-info {
+        padding: 8px 10px 10px !important;
+    }
+    .nft-name {
+        font-size: 0.78rem !important;
+    }
+    .nft-price {
+        font-size: 0.8rem !important;
+    }
+    .nft-action {
+        font-size: 0.75rem !important;
+        padding: 6px 0 !important;
+    }
+
+    /* Footer: single column */
+    .footer-content {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Section title */
+    .section-title {
+        font-size: 1.05rem !important;
+    }
+
+    /* Modal: full-height sheet */
+    .modal-content {
+        border-radius: 1rem 1rem 0 0;
+    }
+    .modal-body {
+        padding: 1rem;
+    }
+}
+
+/* === Very small phones (≤ 375px) === */
+@media (max-width: 375px) {
+    .hero-title {
+        font-size: 1.25rem !important;
+    }
+
+    /* Hide address from wallet connected bar entirely */
+    .connected-wallet-name {
+        display: none;
+    }
+
+    .nft-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 6px !important;
+    }
+
+    .category-btn {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.78rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr !important;
+    }
+
+    .section-title {
+        font-size: 1rem !important;
+    }
+}
+

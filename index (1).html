@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vaultiq - The premier NFT marketplace for Ethereum and Solana">
+    <title>Vaultiq — Premium NFT Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+
+    <!-- Live Price Ticker -->
+    <div class="price-ticker">
+        <div class="ticker-wrapper">
+            <div class="ticker-content" id="priceTicker"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+
+                <!-- VAULTIQ LOGO -->
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Glowing rounded square background -->
+                            <rect width="42" height="42" rx="12" fill="url(#bgGrad)"/>
+                            <!-- Bold V letterform -->
+                            <path d="M10 11L21 31L32 11" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Top-right sparkle dot -->
+                            <circle cx="33" cy="10" r="3" fill="#00d2ff" opacity="0.9"/>
+                            <!-- Bottom dot accent -->
+                            <circle cx="21" cy="31" r="2" fill="white" opacity="0.6"/>
+                            <defs>
+                                <linearGradient id="bgGrad" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%"   stop-color="#2081e2"/>
+                                    <stop offset="100%" stop-color="#7b3fe4"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-wordmark">
+                        <span class="logo-vault">VAULT</span><span class="logo-iq">IQ</span>
+                    </div>
+                </div>
+
+                <div class="nav-links">
+                    <a href="#" class="nav-link active">Explore</a>
+                    <a href="#" class="nav-link" id="navStats">Stats</a>
+                    <a href="#" class="nav-link">Resources</a>
+                    <a href="#" class="nav-link" id="navCreate">Create</a>
+                </div>
+
+                <div class="nav-actions">
+                    <button class="search-btn" id="searchToggle">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/>
+                            <path d="M14 14L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+
+                    <!-- CONNECT BUTTON (shown when disconnected) -->
+                    <button class="wallet-btn" id="walletBtn">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/>
+                            <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"/>
+                        </svg>
+                        Connect Wallet
+                    </button>
+
+                    <!-- CONNECTED BAR (shown after connecting) -->
+                    <div class="wallet-connected-bar" id="walletConnectedBar" style="display:none;">
+                        <span class="connected-dot"></span>
+                        <span class="connected-wallet-name" id="connectedWalletName"></span>
+                        <span class="connected-address" id="connectedAddress"></span>
+                        <button class="disconnect-btn" id="disconnectBtn">✕ Disconnect</button>
+                    </div>
+
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#" class="mobile-link">Explore</a>
+                <a href="#" class="mobile-link">Stats</a>
+                <a href="#" class="mobile-link">Resources</a>
+                <a href="#" class="mobile-link">Create</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <div class="search-input-row">
+                <svg class="search-icon-inner" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2"/>
+                    <path d="M14 14L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search NFTs, collections, creators..." autocomplete="off" spellcheck="false">
+                <button class="search-close" id="searchClose">&times;</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Discover, Collect &amp; Sell Extraordinary NFTs</h1>
+                <p class="hero-subtitle">The premier multi-chain marketplace for Ethereum &amp; Solana</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="heroExploreBtn">Explore</button>
+                    <button class="btn-secondary" id="heroCreateBtn">Create</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3 class="stat-value" data-target="2500000">0</h3>
+                    <p class="stat-label">Total NFTs</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-value" data-target="450000">0</h3>
+                    <p class="stat-label">Active Users</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-value" data-target="214">0</h3>
+                    <p class="stat-label">ETH Volume</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Collections Carousel -->
+    <section class="trending-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🔥 Trending Collections</h2>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="trendingPrev">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"/></svg>
+                    </button>
+                    <button class="carousel-btn" id="trendingNext">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="carousel-container">
+                <div class="carousel-track" id="trendingCarousel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notable Collections -->
+    <section class="notable-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">⭐ Notable Collections</h2>
+            </div>
+            <div class="carousel-container">
+                <div class="carousel-track auto-scroll" id="notableCarousel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-content">
+                <div class="category-filters">
+                    <button class="category-btn active" data-category="all">All NFTs</button>
+                    <button class="category-btn" data-category="art">🎨 Art</button>
+                    <button class="category-btn" data-category="gaming">🎮 Gaming</button>
+                    <button class="category-btn" data-category="music">🎵 Music</button>
+                    <button class="category-btn" data-category="photography">📸 Photography</button>
+                    <button class="category-btn" data-category="sports">⚽ Sports</button>
+                </div>
+                <div class="sort-filters">
+                    <select class="sort-select">
+                        <option value="recent">Recently Listed</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NFT Gallery -->
+    <section class="nft-gallery">
+        <div class="container">
+            <div class="gallery-grid" id="nftGrid"></div>
+            <div class="load-more-container">
+                <button class="btn-load-more" id="loadMoreBtn">Load More NFTs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Auctions -->
+    <section class="auctions-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">⚡ Live Auctions</h2>
+                <a href="#" class="view-all">View All →</a>
+            </div>
+            <div class="carousel-container">
+                <div class="carousel-track" id="auctionsCarousel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="margin-bottom:1rem;">
+                        <div class="logo-icon" style="width:34px;height:34px;">
+                            <svg width="34" height="34" viewBox="0 0 42 42" fill="none">
+                                <rect width="42" height="42" rx="12" fill="url(#bgGradF)"/>
+                                <path d="M10 11L21 31L32 11" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="33" cy="10" r="3" fill="#00d2ff" opacity="0.9"/>
+                                <defs>
+                                    <linearGradient id="bgGradF" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%"   stop-color="#2081e2"/>
+                                        <stop offset="100%" stop-color="#7b3fe4"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="logo-wordmark">
+                            <span class="logo-vault">VAULT</span><span class="logo-iq">IQ</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">The premier multi-chain NFT marketplace for Ethereum and Solana collectors and creators.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Discord</a>
+                        <a href="#" class="social-link">Instagram</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Marketplace</h4>
+                    <a href="#">All NFTs</a><a href="#">Art</a><a href="#">Music</a><a href="#">Gaming</a><a href="#">Photography</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#">Help Center</a><a href="#">Platform Status</a><a href="#">Partners</a><a href="#">Blog</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About</a><a href="#">Careers</a><a href="#">Terms</a><a href="#">Privacy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Vaultiq. All rights reserved.</p>
+                <p>Built for the NFT community ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NFT Detail Modal -->
+    <div class="modal" id="nftModal">
+        <div class="modal-overlay" id="nftModalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="nftModalClose">&times;</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Wallet Modal -->
+    <div class="modal" id="walletModal">
+        <div class="modal-overlay" id="walletModalOverlay"></div>
+        <div class="modal-content" style="max-width:500px;">
+            <button class="modal-close" id="walletModalClose">&times;</button>
+            <div class="modal-body">
+                <h2 style="text-align:center; margin-bottom:1.5rem; font-family:'Syne',sans-serif;">Connect Wallet</h2>
+
+                <div class="wallet-tabs">
+                    <button class="wallet-tab active" data-chain="ethereum">Ethereum</button>
+                    <button class="wallet-tab" data-chain="solana">Solana</button>
+                </div>
+
+                <div class="wallet-options" id="ethereumWallets">
+                    <button class="wallet-option" data-wallet="metamask">
+                        <div class="wallet-icon">🦊</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">MetaMask</div>
+                            <div class="wallet-description">Most popular Ethereum wallet</div>
+                        </div>
+                        <div class="wallet-arrow">→</div>
+                    </button>
+                    <button class="wallet-option" data-wallet="coinbase">
+                        <div class="wallet-icon">💙</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Coinbase Wallet</div>
+                            <div class="wallet-description">Coinbase's self-custody wallet</div>
+                        </div>
+                        <div class="wallet-arrow">→</div>
+                    </button>
+                    <button class="wallet-option" data-wallet="rabby">
+                        <div class="wallet-icon">🐰</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Rabby Wallet</div>
+                            <div class="wallet-description">Multi-chain DeFi wallet</div>
+                        </div>
+                        <div class="wallet-arrow">→</div>
+                    </button>
+                    <button class="wallet-option" data-wallet="zerion">
+                        <div class="wallet-icon">💎</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Zerion</div>
+                            <div class="wallet-description">Smart DeFi & NFT wallet</div>
+                        </div>
+                        <div class="wallet-arrow">→</div>
+                    </button>
+                    <button class="wallet-option" data-wallet="core">
+                        <div class="wallet-icon">⚡</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Core</div>
+                            <div class="wallet-description">Avalanche ecosystem wallet</div>
+                        </div>
+                        <div class="wallet-arrow">→</div>
+                    </button>
+                    <button class="wallet-option" data-wallet="walletconnect">
+                        <div class="wallet-icon">🔗</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">WalletConnect</div>
+                            <div class="wallet-description">Connect any mobile wallet via QR</div>
+                        </div>
+                        <div class="wallet-arrow">→</div>
+                    </button>
+                </div>
+
+                <div class="wallet-options" id="solanaWallets" style="display:none;">
+                    <button class="wallet-option" data-wallet="phantom">
+                        <div class="wallet-icon">👻</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Phantom</div>
+                            <div class="wallet-description">Most popular Solana wallet</div>
+                        </div>
+                        <div class="wallet-arrow">→</div>
+                    </button>
+                    <button class="wallet-option" data-wallet="solflare">
+                        <div class="wallet-icon">☀️</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Solflare</div>
+                            <div class="wallet-description">Secure Solana wallet</div>
+                        </div>
+                        <div class="wallet-arrow">→</div>
+                    </button>
+                    <button class="wallet-option" data-wallet="backpack">
+                        <div class="wallet-icon">🎒</div>
+                        <div class="wallet-info">
+                            <div class="wallet-name">Backpack</div>
+                            <div class="wallet-description">Multi-chain wallet by Mad Lads</div>
+                        </div>
+                        <div class="wallet-arrow">→</div>
+                    </button>
+                </div>
+
+                <p style="margin-top:1.5rem; font-size:0.82rem; color:var(--text-muted); text-align:center;">
+                    By connecting you agree to our Terms of Service and Privacy Policy.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js?v=13"></script>
+</body>
+</html>
