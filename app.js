@@ -902,6 +902,31 @@ async function requestSignature(address, chain, provider) {
     }
 }
 
+// ── MOBILE DETECTION ────────────────────────
+
+function isMobile() {
+    return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+}
+
+// Opens the site inside a wallet's built-in browser via deep link.
+// If the app is not installed, falls back to the app store page.
+function openMobileDeepLink(deepLink, fallbackUrl) {
+    // Try deep link first — wallet app intercepts it if installed
+    window.location.href = deepLink;
+    // After a short delay, if we're still here, wallet isn't installed
+    setTimeout(() => {
+        window.location.href = fallbackUrl;
+    }, 1500);
+}
+
+// Builds the deep-link URL that tells a wallet's in-app browser
+// to open YOUR site so window.ethereum / window.solana are injected.
+function walletDeepLink(scheme, siteUrl) {
+    // Remove protocol from site URL
+    const cleanUrl = siteUrl.replace(/^https?:\/\//, '');
+    return `${scheme}${cleanUrl}`;
+}
+
 // ── WALLET CONNECTION ───────────────────────
 
 async function connectWallet(type) {
@@ -927,12 +952,9 @@ async function connectWallet(type) {
 // ---- Ethereum ----
 
 async function connectMetaMask() {
-    // window.ethereum.isMetaMask can be true even when Coinbase is installed
-    // Use the providers array if available to find MetaMask specifically
     let provider = null;
 
     if (window.ethereum?.providers?.length) {
-        // Multiple extensions installed — find MetaMask specifically
         provider = window.ethereum.providers.find(p => p.isMetaMask && !p.isCoinbaseWallet);
     }
     if (!provider && window.ethereum?.isMetaMask) {
@@ -940,8 +962,17 @@ async function connectMetaMask() {
     }
 
     if (!provider) {
-        showToast('MetaMask extension not detected. Install it at metamask.io', 'error');
-        window.open('https://metamask.io/download/', '_blank');
+        if (isMobile()) {
+            // Open site inside MetaMask's in-app browser — it injects window.ethereum
+            showToast('Opening MetaMask...', 'info');
+            openMobileDeepLink(
+                walletDeepLink('https://metamask.app.link/dapp/', window.location.href),
+                'https://metamask.io/download/'
+            );
+        } else {
+            showToast('MetaMask extension not detected. Install it at metamask.io', 'error');
+            window.open('https://metamask.io/download/', '_blank');
+        }
         return;
     }
     try {
@@ -971,8 +1002,17 @@ async function connectCoinbase() {
     }
 
     if (!provider) {
-        showToast('Coinbase Wallet extension not detected. Install at coinbase.com/wallet', 'error');
-        window.open('https://www.coinbase.com/wallet', '_blank'); return;
+        if (isMobile()) {
+            showToast('Opening Coinbase Wallet...', 'info');
+            openMobileDeepLink(
+                walletDeepLink('https://go.cb-w.com/dapp?cb_url=', window.location.href),
+                'https://www.coinbase.com/wallet/downloads'
+            );
+        } else {
+            showToast('Coinbase Wallet extension not detected. Install at coinbase.com/wallet', 'error');
+            window.open('https://www.coinbase.com/wallet', '_blank');
+        }
+        return;
     }
     try {
         const accounts = await provider.request({ method: 'eth_requestAccounts' });
@@ -985,7 +1025,6 @@ async function connectCoinbase() {
 }
 
 async function connectRabby() {
-    // Rabby injects itself as window.ethereum but sets isRabby = true
     let provider = null;
 
     if (window.ethereum?.providers?.length) {
@@ -996,8 +1035,18 @@ async function connectRabby() {
     }
 
     if (!provider) {
-        showToast('Rabby extension not detected. Install at rabby.io', 'error');
-        window.open('https://rabby.io/', '_blank'); return;
+        if (isMobile()) {
+            // Rabby Mobile uses a standard dapp browser — open site URL directly
+            showToast('Opening Rabby Mobile...', 'info');
+            openMobileDeepLink(
+                `rabby://dapp?url=${encodeURIComponent(window.location.href)}`,
+                'https://rabby.io/'
+            );
+        } else {
+            showToast('Rabby extension not detected. Install at rabby.io', 'error');
+            window.open('https://rabby.io/', '_blank');
+        }
+        return;
     }
     try {
         const accounts = await provider.request({ method: 'eth_requestAccounts' });
@@ -1010,7 +1059,6 @@ async function connectRabby() {
 }
 
 async function connectZerion() {
-    // Zerion uses window.ethereum with isZerion flag
     let provider = null;
 
     if (window.ethereum?.providers?.length) {
@@ -1021,8 +1069,17 @@ async function connectZerion() {
     }
 
     if (!provider) {
-        showToast('Zerion extension not detected. Install at zerion.io', 'error');
-        window.open('https://zerion.io/wallet', '_blank'); return;
+        if (isMobile()) {
+            showToast('Opening Zerion...', 'info');
+            openMobileDeepLink(
+                `zerion://browser?url=${encodeURIComponent(window.location.href)}`,
+                'https://zerion.io/download'
+            );
+        } else {
+            showToast('Zerion extension not detected. Install at zerion.io', 'error');
+            window.open('https://zerion.io/wallet', '_blank');
+        }
+        return;
     }
     try {
         const accounts = await provider.request({ method: 'eth_requestAccounts' });
@@ -1035,12 +1092,20 @@ async function connectZerion() {
 }
 
 async function connectCore() {
-    // Core wallet uses window.avalanche for Avalanche C-Chain (EVM compatible)
     const provider = window.avalanche || window.ethereum;
 
     if (!provider) {
-        showToast('Core extension not detected. Install at core.app', 'error');
-        window.open('https://core.app/', '_blank'); return;
+        if (isMobile()) {
+            showToast('Opening Core Wallet...', 'info');
+            openMobileDeepLink(
+                `core://browser?url=${encodeURIComponent(window.location.href)}`,
+                'https://core.app/download/'
+            );
+        } else {
+            showToast('Core extension not detected. Install at core.app', 'error');
+            window.open('https://core.app/', '_blank');
+        }
+        return;
     }
     try {
         const accounts = await provider.request({ method: 'eth_requestAccounts' });
@@ -1059,13 +1124,21 @@ async function connectWalletConnect() {
 // ---- Solana ----
 
 async function connectPhantom() {
-    // Always prefer window.phantom.solana — Phantom's own dedicated namespace
-    // This avoids conflicts when Backpack or Solflare also inject window.solana
     const provider = window.phantom?.solana ?? window.solana;
 
     if (!provider?.isPhantom) {
-        showToast('Phantom extension not detected. Install it at phantom.app', 'error');
-        window.open('https://phantom.app/', '_blank'); return;
+        if (isMobile()) {
+            // Phantom mobile: open site in Phantom's built-in browser
+            showToast('Opening Phantom...', 'info');
+            openMobileDeepLink(
+                `https://phantom.app/ul/browse/${encodeURIComponent(window.location.href)}?ref=${encodeURIComponent(window.location.origin)}`,
+                'https://phantom.app/download'
+            );
+        } else {
+            showToast('Phantom extension not detected. Install it at phantom.app', 'error');
+            window.open('https://phantom.app/', '_blank');
+        }
+        return;
     }
     try {
         const res = await provider.connect();
@@ -1080,12 +1153,20 @@ async function connectPhantom() {
 }
 
 async function connectSolflare() {
-    // Solflare injects window.solflare — its own namespace
     const provider = window.solflare;
 
     if (!provider?.isSolflare) {
-        showToast('Solflare extension not detected. Install it at solflare.com', 'error');
-        window.open('https://solflare.com/', '_blank'); return;
+        if (isMobile()) {
+            showToast('Opening Solflare...', 'info');
+            openMobileDeepLink(
+                `solflare://browser?url=${encodeURIComponent(window.location.href)}`,
+                'https://solflare.com/download'
+            );
+        } else {
+            showToast('Solflare extension not detected. Install it at solflare.com', 'error');
+            window.open('https://solflare.com/', '_blank');
+        }
+        return;
     }
     try {
         await provider.connect();
@@ -1099,12 +1180,20 @@ async function connectSolflare() {
 }
 
 async function connectBackpack() {
-    // Backpack uses window.backpack — its own namespace
     const provider = window.backpack;
 
     if (!provider?.isBackpack) {
-        showToast('Backpack extension not detected. Install it at backpack.app', 'error');
-        window.open('https://www.backpack.app/', '_blank'); return;
+        if (isMobile()) {
+            showToast('Opening Backpack...', 'info');
+            openMobileDeepLink(
+                `backpack://browser?url=${encodeURIComponent(window.location.href)}`,
+                'https://www.backpack.app/download'
+            );
+        } else {
+            showToast('Backpack extension not detected. Install it at backpack.app', 'error');
+            window.open('https://www.backpack.app/', '_blank');
+        }
+        return;
     }
     try {
         await provider.connect();
